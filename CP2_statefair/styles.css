@@ -127,6 +127,18 @@ aside {
     grid-area: aside;
     background-color: white;
 }
+#links {
+    display: flex;
+    flex-direction: column;
+}
+#links a {
+    flex: 1;
+    padding-left: 2em;
+    padding-bottom: 3px;
+}
+#links a::before{
+    content: 'https://';
+}
 
 /* footer */
 footer {
@@ -209,12 +221,12 @@ input:focus-visible {
     outline: none;
 }
 
-/* reduced motion  TURN OFF FOR TESTING */
-/*@media (prefers-reduced-motion: reduce) {
+/* reduced motion */
+@media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
     }
-}*/
+}
