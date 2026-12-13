@@ -1,0 +1,72 @@
+/* normalization */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+/*html { -webkit-text-size-adjust: 100%; }  **GOT WARNING FROM W3C?** */
+img, picture, video { display: block; max-width: 100%; }
+
+/* custom color variables */
+:root {
+   --color-primary: rgb(112, 63, 21);
+   --color-secondary: rgb(232, 242, 150);
+}
+/* mobile-first rules */
+/* body */
+
+/* header */
+
+/* nav */
+
+/* main */
+
+/* aside */
+
+/* footer */
+
+/* animation */
+
+/* query - tablet rules */
+@media (min-width: 600px) {
+}
+
+/* query - desktop rules */
+@media (min-width: 1033px) {
+}
+
+/* a11y - skip link */
+.skip-link {
+    position: absolute;
+    top: -50px;
+    left: 5px;
+    background: lightgrey;
+    color: black;
+    padding: .1em; 
+    z-index: 100;
+    text-decoration: none;
+    border-radius: 5px;
+}
+.skip-link:focus {
+    top: 10px;
+}
+
+/* a11y - focus visibility */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+    outline: 3px solid orange;
+}
+
+/* a11y - attribute selector */
+[tabindex="0"]:focus-visible {
+    outline: none;
+}
+
+/* a11y - reduced motion (need to disable for testing? */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
