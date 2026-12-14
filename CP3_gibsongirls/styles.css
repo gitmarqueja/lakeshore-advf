@@ -26,7 +26,7 @@ body {
                          'main'
                          'aside'
                          'footer';
-    background-color: var(--color-primary);
+    background-color: var(--color-secondary);
     margin: 0;
 }
 
@@ -35,8 +35,9 @@ header {
     padding-left: 1em;
     grid-area: header;
     background-color: var(--color-primary);
-    color: var(--color-secondary);
-    margin: 0 auto;
+    color: white;
+    width: 100vw;
+    text-align: center;
 }
 
 /* nav */
@@ -101,15 +102,48 @@ aside {
 }
 
 /* footer */
+footer {
+    grid-area: footer;
+    background-color: var(--color-primary);
+    height: 5rem;
+    width: 100vw;
+    
+}
+footer p {
+    width: 15em;
+    color: white;
+    text-align: center;
+    margin: 0 auto;
+    padding-top: 1em;
+}
 
 /* animation */
 
 /* query - tablet rules */
 @media (min-width: 600px) {
+    body { 
+        grid-template-columns: 200px 1fr 200px;
+        grid-template-areas: 'header header header'
+                             'nav main main'
+                             'nav aside aside'
+                             'footer footer footer';
+    }
+    nav { background-color: var(--color-secondary); }
+    nav ul { flex-direction: column; }
+    nav ul li { padding: 1rem 1rem 0.5rem; }
 }
 
 /* query - desktop rules */
-@media (min-width: 1033px) {
+@media (min-width: 1033px) { /*adjusted for iPad 13 screen size (was getting desktop)*/
+    body { 
+        grid-template-columns: 200px 5fr 3fr;
+        grid-template-areas: 'header header header'
+                             'nav main aside'
+                             'nav main aside'
+                             'footer footer footer';
+    }
+    aside { padding: 1rem; }
+    #back-link { display: none; } /* this needs a way to auto-return to top when tabbed to bottom of page */
 }
 
 /* a11y - skip link */
