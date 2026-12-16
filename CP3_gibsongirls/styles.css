@@ -39,7 +39,9 @@ body {
                          'footer';
     background-color: var(--color-secondary);
     margin: 0;
-    overflow: hidden;
+    /*this helps our animation overflow properly
+     and doesn't restrict page scrolling*/
+    overflow-x: clip;
 }
 
 /* header */
@@ -66,8 +68,8 @@ header {
 #circle1, #circle2, #circle3, #circle4, #circle5 {
     flex: 1;
     /*finding this rule required web research. 
-    it is important for the animation as it allows me to adjust the padding of each child
-    div relative to the parent div (#animation-box) width. NEW SKILL UNLOCKED!*/
+     it is important for the animation as it allows me to adjust the margin of each child
+     div relative to the parent div (#animation-box) width. NEW SKILL UNLOCKED!*/
     margin-inline: 5cqi;
     border-radius: 50%;
     height: 1em;
@@ -103,7 +105,7 @@ nav ul li {
     flex: 1;
     text-align: center;
 }
-nav ul li:hover { cursor: pointer; }
+nav ul li a:hover { cursor: pointer; }
 nav ul li a { 
     text-decoration: none;
     font-size: 120%;
@@ -114,7 +116,7 @@ nav ul li a.active::after {
     content: '\2022';
     color: var(--color-one);
 }
-nav ul li a:hover::after {
+nav ul li a:hover::after, nav ul li a:focus-visible::after {
     content: '\2022';
     color: var(--color-four);
 }
@@ -164,7 +166,7 @@ footer {
     
 }
 footer p {
-    width: 15em;
+    width: 50vw;
     color: white;
     text-align: center;
     margin: 0 auto;
@@ -231,7 +233,7 @@ textarea:focus-visible {
     outline: none;
 }
 
-/* a11y - reduced motion (need to disable for testing? */
+/* a11y - reduced motion */
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
         animation-duration: 0.01ms !important;
