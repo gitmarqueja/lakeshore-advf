@@ -39,6 +39,7 @@ body {
                          'footer';
     background-color: var(--color-secondary);
     margin: 0;
+    overflow: hidden;
 }
 
 /* header */
@@ -52,34 +53,44 @@ header {
     font-family: "ChapterTwelve";
     font-size: 130%;
 }
-
-#animation-box, #circle1, #circle2, #circle3, #circle4, #circle5 {
+#animation-box {
     position: absolute;
+    display: flex;
+    container-type: inline-size;
+    animation-name: loading;
+    animation-duration: 4s;
+    width: 30em;
+    left: -30em;
+    top: 5em;
 }
 #circle1, #circle2, #circle3, #circle4, #circle5 {
+    flex: 1;
+    /*finding this rule required web research. 
+    it is important for the animation as it allows me to adjust the padding of each child
+    div relative to the parent div (#animation-box) width. NEW SKILL UNLOCKED!*/
+    margin-inline: 5cqi;
     border-radius: 50%;
     height: 1em;
-    width: 1em;
-    top: 5em;
-    animation-name: loading;
-    animation-duration: 3s;
+    min-width: 1em;
+    max-width: 1em;
+    
 }
-#circle1 { background-color: var(--color-one); left: -20px;}
-#circle2 { background-color: var(--color-two); left: -40px; }
-#circle3 { background-color: var(--color-three); left: -80px; }
-#circle4 { background-color: var(--color-four); left: -160px; }
-#circle5 { background-color: var(--color-five); left: -320px; }
+#circle1 { background-color: var(--color-one);}
+#circle2 { background-color: var(--color-two);}
+#circle3 { background-color: var(--color-three);}
+#circle4 { background-color: var(--color-four);}
+#circle5 { background-color: var(--color-five);}
 
 @keyframes loading {
-    0% {  }
-    100% { left: 97vw; }
+    10% { left: -16em; width: 20em;}
+    60% { left: 44vw; width: 2em;}
+    100% { left: 99vw; width: 30em; }
 }
 
 /* nav */
 nav { 
     background-color: var(--color-secondary);
     height: auto; 
-   
 }
 nav ul {
     grid-area: nav;
@@ -99,6 +110,14 @@ nav ul li a {
     color: black;
 }
 nav ul li a.active { font-weight: bolder; text-decoration: underline;}
+nav ul li a.active::after {
+    content: '\2022';
+    color: var(--color-one);
+}
+nav ul li a:hover::after {
+    content: '\2022';
+    color: var(--color-four);
+}
 
 /* main */
 #main {
@@ -166,6 +185,7 @@ footer p {
     nav { background-color: var(--color-secondary); }
     nav ul { flex-direction: column; }
     nav ul li { padding: 1rem 1rem 0.5rem; }
+    #animation-box { animation-duration: 4.5s; }
 }
 
 /* query - desktop rules */
@@ -178,6 +198,7 @@ footer p {
                              'footer footer footer';
     }
     aside { padding: 1rem; }
+    #animation-box { animation-duration: 5s; }
     #back-link { display: none; } /* this needs a way to auto-return to top when tabbed to bottom of page */
 }
 
