@@ -15,6 +15,17 @@ img, picture, video { display: block; max-width: 100%; }
    --color-four: rgb(230, 138, 58);
    --color-five: rgb(112, 228, 106);
 }
+
+/* custom font */
+@font-face {
+    font-family: "ChapterTwelve";
+    src:
+        url("fonts/ChapterTwelve_PERSONAL_USE_ONLY.otf") 
+        format("opentype");
+    font-style: normal;
+    font-display: swap;
+}
+
 /* mobile-first rules */
 /* body */
 body {
@@ -38,6 +49,8 @@ header {
     color: white;
     width: 100vw;
     text-align: center;
+    font-family: "ChapterTwelve";
+    font-size: 130%;
 }
 
 /* nav */
