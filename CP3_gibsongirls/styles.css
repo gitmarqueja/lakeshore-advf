@@ -134,7 +134,7 @@ nav ul li a:hover::after, nav ul li a:focus-visible::after {
     font-family:'Franklin Gothic Medium', sans-serif;
 }
 .notice {
-    background-color: var(--color-four);
+    background-color: var(--color-one);
     border-radius: 20px;
     color: white;
     text-align: center;
