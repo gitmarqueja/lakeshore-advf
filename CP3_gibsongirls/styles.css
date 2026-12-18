@@ -133,9 +133,23 @@ nav ul li a:hover::after, nav ul li a:focus-visible::after {
 .title, label, button {
     font-family:'Franklin Gothic Medium', sans-serif;
 }
+.notice {
+    background-color: var(--color-four);
+    border-radius: 20px;
+    color: white;
+    text-align: center;
+    margin: 1rem;
+}
+.inquiry {
+    background-color: rgb(222, 216, 135);
+    border-radius: 20px;
+    text-align: center;
+    margin: 1rem;
+    padding: 1rem;
+}
 .card {
     margin: 1rem;
-    height: auto;
+    height: 100%;
     position: relative; /*why?*/
     box-shadow: 2px 2px 20px grey inset;
     flex: 1;
@@ -144,6 +158,16 @@ nav ul li a:hover::after, nav ul li a:focus-visible::after {
     border: 1px solid grey;
     background-color: white;
     padding: 1rem;
+    display: flex;
+}
+.content {
+    flex: 1;
+    padding-left: 1em;
+}
+img.featured {
+    height: 200px;
+    max-width: 200px;
+    flex: 1;
 }
 form input, form textarea, form {
     width: 100%;
@@ -233,7 +257,7 @@ textarea:focus-visible {
     outline: none;
 }
 
-/* a11y - reduced motion */
+/* a11y - reduced motion 
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
         animation-duration: 0.01ms !important;
@@ -241,4 +265,4 @@ textarea:focus-visible {
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
     }
-}
+}*/
