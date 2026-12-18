@@ -74,6 +74,7 @@ header {
      div relative to the parent div (#animation-box) width. NEW SKILL UNLOCKED!*/
     /*NOTE: w3c is flagging cqi and inline-size as errors but this works fine and is 
     documented as a modern trend. see... https://css-tricks.com/container-query-units-cqi-and-cqb/ */
+    /*You showed another way to accoomplish this using @container and a flex-box?*/
     margin-inline: 5cqi;
     border-radius: 50%;
     height: 1em;
@@ -276,7 +277,7 @@ textarea:focus-visible {
     outline: none;
 }
 
-/* a11y - reduced motion 
+/* a11y - reduced motion */
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
         animation-duration: 0.01ms !important;
@@ -284,4 +285,4 @@ textarea:focus-visible {
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
     }
-}*/
+}
