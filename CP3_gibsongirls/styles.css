@@ -55,6 +55,8 @@ header {
     font-family: "ChapterTwelve";
     font-size: 130%;
 }
+
+/* animation */
 #animation-box {
     position: absolute;
     display: flex;
@@ -67,9 +69,11 @@ header {
 }
 #circle1, #circle2, #circle3, #circle4, #circle5 {
     flex: 1;
-    /*finding this rule required web research. 
+    /*Finding this rule required web research. 
      it is important for the animation as it allows me to adjust the margin of each child
      div relative to the parent div (#animation-box) width. NEW SKILL UNLOCKED!*/
+    /*NOTE: w3c is flagging cqi and inline-size as errors but this works fine and is 
+    documented as a modern trend. see... https://css-tricks.com/container-query-units-cqi-and-cqb/ */
     margin-inline: 5cqi;
     border-radius: 50%;
     height: 1em;
@@ -212,8 +216,6 @@ footer p {
     margin: 0 auto;
     padding-top: 1em;
 }
-
-/* animation */
 
 /* query - tablet rules */
 @media (min-width: 700px) {
