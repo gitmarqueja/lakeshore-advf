@@ -149,8 +149,7 @@ nav ul li a:hover::after, nav ul li a:focus-visible::after {
 }
 .card {
     margin: 1rem;
-    height: 100%;
-    position: relative; /*why?*/
+    min-height: max-content;
     box-shadow: 2px 2px 20px grey inset;
     flex: 1;
     display: flex;
@@ -168,6 +167,23 @@ img.featured {
     height: 200px;
     max-width: 200px;
     flex: 1;
+}
+ul.aside {
+    list-style: none;
+}
+ul.aside li {
+    margin: 1.5rem 0;
+    background-color: rgb(222, 216, 135);
+    padding: 0.5rem;
+    border-top-left-radius: 10px;
+    border-bottom-left-radius: 10px;
+}
+ul.aside li h4, ul.aside li p{
+    padding: 0;
+    margin: 0;
+}
+ul.aside em {
+    color: var(--color-one);
 }
 form input, form textarea, form {
     width: 100%;
@@ -200,7 +216,7 @@ footer p {
 /* animation */
 
 /* query - tablet rules */
-@media (min-width: 600px) {
+@media (min-width: 700px) {
     body { 
         grid-template-columns: 200px 1fr 200px;
         grid-template-areas: 'header header header'
@@ -211,6 +227,7 @@ footer p {
     nav { background-color: var(--color-secondary); }
     nav ul { flex-direction: column; }
     nav ul li { padding: 1rem 1rem 0.5rem; }
+    #hero { padding-bottom: 1.3em; }
     #animation-box { animation-duration: 4.5s; }
 }
 
